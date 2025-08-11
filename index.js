@@ -61,10 +61,18 @@ module.exports.setup = function (cb) {
             google.setup(next);
         },
         function (next) {
-            amazon.setup(next);
+            if (amazon && typeof amazon.setup === 'function') {
+                amazon.setup(next);
+            } else {
+                next();
+            }
         },
         function (next) {
-            facebook.setup(next);      
+            if (facebook && typeof facebook.setup === 'function') {
+                facebook.setup(next);
+            } else {
+                next();
+            }
         },
     ], cb);
 };
