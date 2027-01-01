@@ -18,7 +18,7 @@ Thank you for the input [maxs15](https://github.com/maxs15)
 
 ## Required node.js version
 
-`0.12.0 >=`
+`18 >=` (HTTP requests use the built-in `fetch`)
 
 ## Online Demo and Documention
 
@@ -39,7 +39,9 @@ var iap = require('in-app-purchase');
 iap.config({
 
     /* Configurations for HTTP request */
-    requestDefaults: { /* Please refer to the request module documentation here: https://www.npmjs.com/package/request#requestoptions-callback */ },
+    // only `timeout` (ms) and `headers` are supported, any other option throws
+    // (for a proxy, see NODE_USE_ENV_PROXY in the Node.js docs)
+    requestDefaults: { timeout: 10000 },
 
     /* Configurations for Amazon Store */
     amazonAPIVersion: 2, // tells the module to use API version 2
